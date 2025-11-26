@@ -26,8 +26,10 @@ app.setValidatorCompiler(validatorCompiler);
 app.setErrorHandler(errorHandlerResponse);
 
 app.register(fastifyCors, {
-  origin: "https://drop-and-share-app.vercel.app",
-  methods: ["POST", "GET"],
+  origin: ["https://drop-and-share-app.vercel.app", "http://localhost:3000"],
+  methods: ["GET", "POST", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization", "Accept"],
+  preflight: true,
 });
 
 app.register(fastifySwagger, {
